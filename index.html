@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Color Palette Generator</title>
+
+    <!-- Font Awesome icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -13,57 +15,175 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <div class="container">
       <h1>Color Palette Generator</h1>
 
-      <button id="generate-btn">
-        <i class="fas fa-sync-alt"></i>
-        Generate Palette
-      </button>
-
-      <div class="palette-container">
-        <!-- COLOR BOX 1 -->
-        <div class="color-box">
-          <div class="color" style="background-color: #e1f5fe"></div>
-          <div class="color-info">
-            <span class="hex-value">#E1F5FE</span>
-            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
-          </div>
-        </div>
-        <!-- COLOR BOX 2 -->
-        <div class="color-box">
-          <div class="color" style="background-color: #b3e5fc"></div>
-          <div class="color-info">
-            <span class="hex-value">#B3E5FC</span>
-            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
-          </div>
-        </div>
-        <!-- COLOR BOX 3 -->
-        <div class="color-box">
-          <div class="color" style="background-color: #81d4fa"></div>
-          <div class="color-info">
-            <span class="hex-value">#81D4FA</span>
-            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
-          </div>
-        </div>
-        <!-- COLOR BOX 4 -->
-        <div class="color-box">
-          <div class="color" style="background-color: #4fc3f7"></div>
-          <div class="color-info">
-            <span class="hex-value">#4FC3F7</span>
-            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
-          </div>
-        </div>
-        <!-- COLOR BOX 5 -->
-        <div class="color-box">
-          <div class="color" style="background-color: #29b6f6"></div>
-          <div class="color-info">
-            <span class="hex-value">#29B6F6</span>
-            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
-          </div>
-        </div>
+      <!-- Tab navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="solid-tab">
+          <i class="fas fa-palette"></i>
+          Solid Colors
+        </button>
+        <button class="tab-btn" data-tab="gradient-tab">
+          <i class="fas fa-fill-drip"></i>
+          Gradients
+        </button>
       </div>
+
+      <!-- Solid colors section -->
+      <section id="solid-tab" class="tab-content active">
+        <!-- Action buttons -->
+        <div class="button-group">
+          <button id="generate-btn">
+            <i class="fas fa-sync-alt"></i>
+            Generate Palette
+          </button>
+          <button id="save-btn">
+            <i class="fas fa-heart"></i>
+            Save Palette
+          </button>
+        </div>
+
+        <!-- Saved palettes -->
+        <div id="favorites-container">
+          <h2>⭐ Favorite Palettes</h2>
+          <div id="favorites-list"></div>
+        </div>
+
+        <!-- Current palette -->
+        <div class="palette-container">
+          <div class="color-box">
+            <div class="color" style="background-color: #e1f5fe"></div>
+            <div class="color-info">
+              <span class="hex-value">#E1F5FE</span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color" style="background-color: #b3e5fc"></div>
+            <div class="color-info">
+              <span class="hex-value">#B3E5FC</span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color" style="background-color: #81d4fa"></div>
+            <div class="color-info">
+              <span class="hex-value">#81D4FA</span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color" style="background-color: #4fc3f7"></div>
+            <div class="color-info">
+              <span class="hex-value">#4FC3F7</span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color" style="background-color: #29b6f6"></div>
+            <div class="color-info">
+              <span class="hex-value">#29B6F6</span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gradients section -->
+      <section id="gradient-tab" class="tab-content">
+        <!-- Action buttons -->
+        <div class="button-group">
+          <button id="generate-gradient-btn">
+            <i class="fas fa-sync-alt"></i>
+            Generate Gradients
+          </button>
+          <button id="save-gradient-btn">
+            <i class="fas fa-heart"></i>
+            Save Gradients
+          </button>
+        </div>
+
+        <!-- Saved gradients -->
+        <div id="gradient-favorites-container">
+          <h2>⭐ Favorite Gradients</h2>
+          <div id="gradient-favorites-list"></div>
+        </div>
+
+        <!-- Current gradients -->
+        <div class="gradient-palette-container">
+          <div class="gradient-box">
+            <div
+              class="gradient"
+              style="background: linear-gradient(90deg, #e1f5fe, #29b6f6)"
+            ></div>
+            <div class="gradient-info">
+              <span class="gradient-value">
+                linear-gradient(90deg, #E1F5FE, #29B6F6)
+              </span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="gradient-box">
+            <div
+              class="gradient"
+              style="background: linear-gradient(90deg, #fce4ec, #e91e63)"
+            ></div>
+            <div class="gradient-info">
+              <span class="gradient-value">
+                linear-gradient(90deg, #FCE4EC, #E91E63)
+              </span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="gradient-box">
+            <div
+              class="gradient"
+              style="background: linear-gradient(90deg, #f3e5f5, #9c27b0)"
+            ></div>
+            <div class="gradient-info">
+              <span class="gradient-value">
+                linear-gradient(90deg, #F3E5F5, #9C27B0)
+              </span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="gradient-box">
+            <div
+              class="gradient"
+              style="background: linear-gradient(90deg, #e8f5e9, #4caf50)"
+            ></div>
+            <div class="gradient-info">
+              <span class="gradient-value">
+                linear-gradient(90deg, #E8F5E9, #4CAF50)
+              </span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+
+          <div class="gradient-box">
+            <div
+              class="gradient"
+              style="background: linear-gradient(90deg, #fff3e0, #ff9800)"
+            ></div>
+            <div class="gradient-info">
+              <span class="gradient-value">
+                linear-gradient(90deg, #FFF3E0, #FF9800)
+              </span>
+              <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <script src="script.js"></script>
