@@ -2,7 +2,7 @@
 
 A simple, responsive web app for generating random color palettes and gradients — built with vanilla HTML, CSS, and JavaScript (no frameworks, no dependencies besides Font Awesome icons).
 
-🔗 Live Demo: 
+🔗 Live Demo: https://jana-abram.github.io/Color-Palette-Generator/
 
 
 
